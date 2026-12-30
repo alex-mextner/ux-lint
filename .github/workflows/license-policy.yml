@@ -37,8 +37,11 @@ jobs:
       #   - run: rustup default stable && cargo install cargo-deny   # Cargo.toml -> cargo-deny (needs a deny.toml)
       #   - uses: actions/setup-go@<pinned-sha>        # then: go install github.com/google/go-licenses@latest
 
+      - uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39
+        with:
+          python-version: "3.13"
       - name: License policy (OSS — whole-tree, default-deny copyleft)
         # Fails CLOSED if a detected ecosystem's license reporter isn't installed
         # (set LICENSE_ALLOW_MISSING=1 to intentionally skip a missing ecosystem). Tune the
         # policy with LICENSE_DENY_PATTERN / LICENSE_ALLOW / LICENSE_UNKNOWN_OK (see the script).
-        run: sh ci/license-policy/license-audit.sh
+        run: uv run --locked --extra visual --with pip-licenses==6.0.2 sh ci/license-policy/license-audit.sh
