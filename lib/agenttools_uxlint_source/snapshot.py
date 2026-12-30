@@ -184,8 +184,23 @@ class Snapshot:
                 path.add(current)
                 current = self._by_i[current].p
             checked.update(path)
-        self._aligned = all(n.i == k for k, n in enumerate(self.nodes)) and all(
-            n.p < n.i for n in self.nodes
+        # Verify contiguous pre-order before using slices. A breadth-first
+        # list can have dense IDs and still place siblings inside a subtree.
+        children = {}
+        for node in self.nodes:
+            if node.i < 0:
+                raise ValueError("Negative node ID")
+            if node.p >= 0:
+                children.setdefault(node.p, []).append(node.i)
+        self.children = children
+        stack = [node.i for node in reversed(self.nodes) if node.p < 0]
+        order = []
+        while stack:
+            current = stack.pop()
+            order.append(current)
+            stack.extend(reversed(children.get(current, ())))
+        self._aligned = order == list(range(len(self.nodes))) and all(
+            n.i == k for k, n in enumerate(self.nodes)
         )
         self._end = list(range(len(self.nodes)))
         if self._aligned:
@@ -194,7 +209,8 @@ class Snapshot:
                     self._end[n.p] = self._end[n.i]
         # subtree_text[i] is True when node i or any descendant carries own text (one reverse pass: parents precede children)
         self.subtree_text: Dict[int, bool] = {n.i: bool(n.text) for n in self.nodes}
-        for n in reversed(self.nodes):
+        for i in reversed(order):
+            n = self._by_i[i]
             if n.p >= 0 and self.subtree_text.get(n.i):
                 self.subtree_text[n.p] = True
 

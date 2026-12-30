@@ -2,7 +2,7 @@
 
 WHAT THIS FILE IS
     Renderers for one ``check`` result. SARIF carries the rule catalog (level, principle, sources),
-    stable fingerprints and the safe autofix as ``fixes``.
+    stable fingerprints and manual suggestions.
 
 HOW IT'S REACHED
     ``uxlint check --format``.
@@ -29,7 +29,7 @@ def text(result: Mapping[str, Any]) -> str:
         where = f"{f.path}:{f.line}" if f.line else f.path
         lines.append(f"{where}: {f.severity} {f.rule} [{f.level} {f.principle}]: {f.message}")
         if f.fix:
-            lines.append(f"    fix: {f.fix}" + ("  (autofix: uxlint check --fix)" if f.edits else ""))
+            lines.append(f"    fix: {f.fix}")
     for err in result["errors"]:
         lines.append(f"{err['path']}: error: could not analyse: {err['error']}")
     counts: Dict[str, int] = {}
@@ -81,12 +81,6 @@ def sarif(result: Mapping[str, Any]) -> str:
             "partialFingerprints": {"uxlint/v1": _fingerprint(f)},
             "properties": {"confidence": f.confidence, "fix": f.fix},
         }
-        if f.edits:
-            entry["fixes"] = [{"description": {"text": f.fix or "safe replacement"}, "artifactChanges": [{
-                "artifactLocation": {"uri": f.path},
-                "replacements": [{"deletedRegion": {"startLine": e["line"], "endLine": e["end_line"]},
-                                  "insertedContent": {"text": ""}, "properties": {"find": e["find"], "replace": e["replace"]}}
-                                 for e in f.edits]}]}]
         results.append(entry)
     return json.dumps({"$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0", "runs": [{
         "tool": {"driver": {"name": "uxlint", "version": __version__,

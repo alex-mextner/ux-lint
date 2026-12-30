@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import subprocess
 import json
 import sys
 from pathlib import Path
@@ -34,8 +35,21 @@ def _cmd_check(args: argparse.Namespace) -> int:
     from .check import run_check
     from .report import FORMATS
 
+    if args.full and args.new_only:
+        raise ValueError("Choose either --full or --new-only")
+    if args.all and (args.paths or args.base or args.new_only or args.staged):
+        raise ValueError("--all takes no paths or diff options")
+    if args.staged and (args.paths or args.base):
+        raise ValueError("--staged requires the index only")
+    if args.new_only and args.paths and not args.base:
+        raise ValueError("Explicit paths require --base with --new-only")
+    for key in args.rule:
+        if key not in RULES:
+            raise ValueError("Unknown rule: " + key)
     root = Path(args.root)
     profile = _profile(args, root)
+    if any(v not in _RANK for v in profile.severity.values()):
+        raise ValueError("Expected severity info, warn or error")
     new_only = True if args.new_only else False if args.full else None
     result = run_check(
         root,
@@ -180,7 +194,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return int(args.fn(args))
-    except (OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+    except (
+        subprocess.TimeoutExpired,
+        OSError,
+        ValueError,
+        RuntimeError,
+        KeyError,
+        TypeError,
+    ) as exc:
         print(f"uxlint: {exc}", file=sys.stderr)
         return EXIT_RUNTIME
 

@@ -1,4 +1,5 @@
 import argparse
+import tempfile
 import json
 import re
 import sys
@@ -62,11 +63,11 @@ def _name(text: str) -> str:
 
 
 def _out(given: Optional[str], name: str) -> Path:
-    return (
-        Path(given)
-        if given
-        else Path.home() / ".local" / "state" / "uxlint" / "checks" / _name(name)
-    )
+    if given:
+        return Path(given)
+    root = Path.home() / ".local" / "state" / "uxlint" / "checks"
+    root.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix=_name(name) + "-", dir=root))
 
 
 # -- pictures -----------------------------------------------------------------------------------------------
@@ -150,10 +151,15 @@ def pages(argv):
     parser.add_argument("--widths", default="390,1440")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
-    found = list(
-        capture(args.site / "index.html", [int(w) for w in args.widths.split(",")])
-    )
     report = Report(args.out)
-    report.add(found, [""] * len(found))
-    report.close("UI checks", failed=[])
-    return int(bool(report.faults()))
+    failed = []
+    for width in map(int, args.widths.split(",")):
+        try:
+            found = list(capture(args.site / "index.html", [width]))
+        except Exception as exc:
+            failed.append({"width": width, "type": type(exc).__name__})
+        else:
+            report.add(found, [""] * len(found))
+        report.save(failed=failed)
+    report.close("UI checks", failed=failed)
+    return EXIT_NOT_LOADED if failed else int(bool(report.faults()))
