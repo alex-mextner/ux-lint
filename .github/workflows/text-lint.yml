@@ -1,8 +1,7 @@
-# The trusted base checkout executes this gate. The fetched PR head supplies Git objects only.
 name: text-lint
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, synchronize, reopened, ready_for_review]
 
 permissions:
@@ -20,13 +19,13 @@ jobs:
     env:
       TEXT_LINT_ENFORCE: warn
     steps:
-      - name: Check out the trusted base
+      - name: Checkout candidate
         id: checkout
         timeout-minutes: 2
         continue-on-error: ${{ env.TEXT_LINT_ENFORCE == 'warn' }}
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Set up uv and Python

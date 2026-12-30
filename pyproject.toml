@@ -5,10 +5,10 @@ build-backend = "setuptools.build_meta"
 name = "ux-lint-local"
 version = "0.1.0"
 description = "Local UI source, screenshot and rendered layout checks"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 license = "MIT"
 [project.optional-dependencies]
-visual = ["playwright>=1.51","numpy","pillow","opencv-python-headless"]
+visual = ["playwright>=1.51","numpy","opencv-python-headless"]
 [project.scripts]
 uxlint = "agenttools_uxlint_source.cli:main"
 uxlint-screen = "agenttools_uxlint.local:main"

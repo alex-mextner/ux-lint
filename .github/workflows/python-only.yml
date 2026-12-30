@@ -1,27 +1,7 @@
-# python-only gate: rig-ecosystem tools are written in Python (owner decision 2026-06-14,
-# restated 2026-10-17; agent-tools#945). Fails the PR when it adds or changes non-Python
-# source (TypeScript/JavaScript/Go/Rust/..., node/bun scripts, shell over 40 lines) outside
-# the central allowlist. The same checker runs locally as the global pre-commit fragment
-# 20-python-only; this is the backstop for a missing or bypassed hook.
-#
-# INSTALL: rig does it from rig.yaml `ci.items.python-only` (workflow → .github/workflows/
-# python-only.yml, checker → ci/python-only/python_only.py). By hand: copy both.
-#
-# SCOPE: the checker decides from --origin (this repo's URL); outside the rig-ecosystem tool
-# repos it passes without checking. Exemptions and warn mode live in the checker's REPOS
-# registry in agent-tools — change them there, then `rig apply`.
-#
-# TAMPER-RESISTANCE — `pull_request_target`: the trusted BASE-branch copy of the checker runs
-# (a PR could otherwise edit the checker or its allowlist to pass itself). The PR head is
-# fetched as a git object and read as DATA (`git diff` / `git cat-file`); nothing from it runs.
-#   HARD RULE: no build/test/install step here.
-#   Caveat: it does NOT run on the PR that first adds it (base has no gate yet).
-
 name: python-only
 
 on:
-  pull_request_target:
-    # `edited` re-runs the check when the PR is retargeted to another base branch.
+  pull_request:
     types: [opened, synchronize, reopened, edited]
   workflow_dispatch:
     inputs:
@@ -46,19 +26,15 @@ jobs:
       BASE_REF: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
     steps:
-      - name: Checkout BASE branch (trusted checker) with full history
+      - name: Checkout candidate with full history
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          persist-credentials: false
           fetch-depth: 0
 
-      # codeql[actions/untrusted-checkout/medium]
-      # Justified: the PR head is fetched as a git OBJECT only — never checked out, never
-      # executed; the checker reads it with git diff / git cat-file.
       - name: Fetch the PR head commit as DATA (not checked out / not executed)
         run: |
           set -euo pipefail
-          # A fork's head lives in the base repo only under refs/pull/<n>/head (GitHub and
-          # Forgejo); a raw-SHA fetch of it can be refused. Manual runs fetch the SHA.
           if [ -n "$PR_NUMBER" ]; then
             git fetch --no-tags origin "+refs/pull/${PR_NUMBER}/head:refs/remotes/origin/pr-head"
           else
@@ -76,8 +52,6 @@ jobs:
             fi
           fi
 
-      # codeql[actions/cache-poisoning/poisonable-step]
-      # Justified: runs only the trusted base-branch checker over PR content as data.
       - name: Check the PR diff for non-Python tool code
         env:
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}

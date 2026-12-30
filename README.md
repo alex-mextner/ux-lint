@@ -4,7 +4,7 @@ Find UI problems in source, locally rendered pages and screenshots. This standal
 
 ## Install and check a build
 
-Use Python 3.10 or later. From a fresh clone run
+Use Python 3.12 or later. From a fresh clone run
 
 ```sh
 python -m pip install '.[visual]'
