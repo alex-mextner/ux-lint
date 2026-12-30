@@ -1,4 +1,4 @@
-import subprocess, json, sys
+import subprocess, sys
 from types import SimpleNamespace
 import pytest
 from agenttools_uxlint_source.snapshot import Snapshot
@@ -27,3 +27,35 @@ def test_source(tmp_path):
 def test_cycle():
     with pytest.raises(ValueError):
         Snapshot({}, [SimpleNamespace(i=0, p=1), SimpleNamespace(i=1, p=0)])
+
+
+def test_filter_does_not_weaken_gate(tmp_path):
+    (tmp_path / "demo.html").write_text("<button></button>")
+    assert (
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "agenttools_uxlint_source",
+                "check",
+                "--root",
+                str(tmp_path),
+                "--severity",
+                "error",
+                "--fail-on",
+                "warn",
+                "demo.html",
+            ],
+            cwd=tmp_path,
+        ).returncode
+        == 1
+    )
+
+
+def test_invalid_snapshot(tmp_path):
+    source = tmp_path / "bad.json"
+    source.write_text("{}")
+    result = subprocess.run(
+        [sys.executable, "-m", "agenttools_uxlint_source", "run", str(source)]
+    )
+    assert result.returncode == 4
