@@ -1,0 +1,101 @@
+/**
+ * RECONSTRUCTION (provenance: reconstructed-from-recommendation, 2026-12-21): the FIXED side of the first
+ * regression case. It is what the owner's ChatGPT answer recommended: "keep the compactness of the
+ * original panel and add the token variants through progressive disclosure, without turning every entry
+ * into a separate large card". One compact row per token (same metrics as the original panel), the two
+ * variants shown as one split swatch, light/dark values and the source one click away behind a
+ * disclosure button (`aria-expanded`), collapsed by default.
+ */
+import { useState } from "react";
+import type { DesignToken, DesignTokenCategory } from "../types";
+
+const CATEGORY_LABELS: Record<DesignTokenCategory, string> = {
+  colors: "Colors",
+  typography: "Typography",
+  spacing: "Spacing",
+  shadows: "Shadows",
+  other: "Other",
+};
+const CATEGORY_ORDER: DesignTokenCategory[] = [
+  "colors",
+  "typography",
+  "spacing",
+  "shadows",
+  "other",
+];
+
+function hsl(value: string): string {
+  return /^\d/.test(value) && /%/.test(value) ? `hsl(${value})` : value;
+}
+
+function SplitSwatch({ light, dark }: { light: string; dark: string }) {
+  return (
+    <span
+      className="inline-block h-3 w-3 shrink-0 rounded-sm border border-border/50"
+      style={{ background: `linear-gradient(135deg, ${hsl(light)} 50%, ${hsl(dark)} 50%)` }}
+      aria-hidden="true"
+    />
+  );
+}
+
+function TokenRow({ token }: { token: DesignToken }) {
+  const [open, setOpen] = useState(false);
+  const colour = token.category === "colors";
+  return (
+    <div className="min-w-0">
+      <div className="flex items-center gap-1.5 py-0.5 min-w-0">
+        {colour ? (
+          <SplitSwatch light={token.value} dark={token.valueDark ?? token.value} />
+        ) : (
+          <span className="h-3 w-3 shrink-0" />
+        )}
+        <span className="min-w-0 flex-1 truncate font-mono text-[10px] text-foreground">
+          {token.name}
+        </span>
+        <span className="max-w-[45%] shrink-0 truncate font-mono text-[10px] text-muted-foreground">
+          {token.value}
+        </span>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-label={`${open ? "Hide" : "Show"} variants of ${token.name}`}
+          className="shrink-0 px-0.5 text-[10px] text-muted-foreground"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "▾" : "▸"}
+        </button>
+      </div>
+      {open ? (
+        <dl className="ml-[18px] pb-1 font-mono text-[10px] text-muted-foreground">
+          <div>Light {token.value}</div>
+          <div>Dark {token.valueDark ?? token.value}</div>
+          <div>Source client/global.css</div>
+        </dl>
+      ) : null}
+    </div>
+  );
+}
+
+export function DesignTokensPanel({ tokens }: { tokens: DesignToken[] }) {
+  return (
+    <div className="border-t border-border/30 mt-2">
+      <p className="px-4 pt-3 pb-1 text-[9px] uppercase tracking-wider text-muted-foreground/50 font-medium">
+        Design Tokens
+      </p>
+      {CATEGORY_ORDER.filter((c) => tokens.some((t) => t.category === c)).map((category) => (
+        <div key={category}>
+          <p className="px-4 py-1 text-[9px] uppercase tracking-wider text-muted-foreground/70 font-medium border-b border-border/30">
+            {CATEGORY_LABELS[category]}
+          </p>
+          <div className="px-4 py-1">
+            {tokens
+              .filter((t) => t.category === category)
+              .map((token) => (
+                <TokenRow key={token.name} token={token} />
+              ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

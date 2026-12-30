@@ -1,0 +1,243 @@
+{
+  "$comment": "UX principles as data. Each rule and table row names one. 'conflicts' lists the pairs that pull against each other and the profile key that picks the balance (lib/agenttools_uxlint_source/balance.py applies it and records the decision in the finding).",
+  "principles": [
+    {
+      "id": "accessible-name",
+      "level": "L1",
+      "statement": "Every control, image and widget has a name a screen reader can say.",
+      "sources": ["WCAG 2.2 SC 1.1.1, 4.1.2", "WAI-ARIA 1.2 accessible name computation"]
+    },
+    {
+      "id": "structure",
+      "level": "L1",
+      "statement": "Markup is valid: the browser and assistive technology see the structure the author meant.",
+      "sources": [
+        "HTML Standard content models",
+        "WAI-ARIA 1.2 required context and owned elements",
+        "ARIA in HTML"
+      ]
+    },
+    {
+      "id": "contrast",
+      "level": "L1",
+      "statement": "Text and controls stay readable against their backdrop.",
+      "sources": ["WCAG 2.2 SC 1.4.3 (4.5:1, 3:1 large)", "WCAG 2.2 SC 1.4.11 (3:1 non-text)"]
+    },
+    {
+      "id": "target-size",
+      "level": "L1",
+      "statement": "Pointer targets are large enough to hit.",
+      "sources": [
+        "WCAG 2.2 SC 2.5.8 (24x24 CSS px)",
+        "WCAG 2.2 SC 2.5.5 (44x44)",
+        "Apple HIG (44x44 pt)",
+        "Material Design (48x48 dp)"
+      ]
+    },
+    {
+      "id": "overflow",
+      "level": "L1",
+      "statement": "Content fits its container; nothing is clipped or pushed off screen.",
+      "sources": ["WCAG 2.2 SC 1.4.10 reflow, 1.4.12 text spacing"]
+    },
+    {
+      "id": "design-tokens",
+      "level": "L2",
+      "statement": "Colour, space, radius, type and depth come from the design system.",
+      "sources": ["project design system", "Material Design tokens"]
+    },
+    {
+      "id": "consistency",
+      "level": "L2",
+      "statement": "Things that are alike look and behave alike.",
+      "sources": ["WCAG 2.2 SC 3.2.4", "Nielsen heuristic 4"]
+    },
+    {
+      "id": "component-reuse",
+      "level": "L2",
+      "statement": "Use the design system's component instead of a hand-made copy.",
+      "sources": ["project design system"]
+    },
+    {
+      "id": "proximity",
+      "level": "L3",
+      "statement": "Related things are closer to each other than to unrelated ones.",
+      "sources": ["Gestalt law of proximity", "Apple HIG layout"]
+    },
+    {
+      "id": "grouping",
+      "level": "L3",
+      "statement": "Groups are named and structured (headings, lists, fieldsets).",
+      "sources": ["WCAG 2.2 SC 1.3.1, 2.4.6"]
+    },
+    {
+      "id": "hierarchy",
+      "level": "L3",
+      "statement": "One field leads; the rest recede.",
+      "sources": ["Material Design type hierarchy", "Apple HIG typography"]
+    },
+    {
+      "id": "density",
+      "level": "L3",
+      "statement": "The values people scan for get the space; adding data must not push them apart.",
+      "sources": ["Tufte data-ink ratio", "Material Design density"]
+    },
+    {
+      "id": "redundancy",
+      "level": "L3",
+      "statement": "Say a thing once: hoist captions repeated on every entry.",
+      "sources": ["Nielsen heuristic 8"]
+    },
+    {
+      "id": "progressive-disclosure",
+      "level": "L3",
+      "statement": "Rarely needed detail is shown on demand.",
+      "sources": ["Nielsen Norman Group progressive disclosure", "Apple HIG disclosure controls"]
+    },
+    {
+      "id": "labelling",
+      "level": "L3",
+      "statement": "Every field and value says what it is, with its unit and format.",
+      "sources": ["WCAG 2.2 SC 1.3.5, 3.3.2", "HTML autocomplete tokens"]
+    },
+    {
+      "id": "alignment",
+      "level": "L4",
+      "statement": "Edges line up or clearly do not.",
+      "sources": ["Gestalt", "Apple HIG layout"]
+    },
+    {
+      "id": "rhythm",
+      "level": "L4",
+      "statement": "Spacing between siblings is regular.",
+      "sources": ["Material Design spacing"]
+    },
+    {
+      "id": "visual-complexity",
+      "level": "L4",
+      "statement": "Boxes and dividers stay in proportion to the data.",
+      "sources": ["Tufte data-ink ratio", "Nielsen heuristic 8"]
+    },
+    {
+      "id": "native-behaviour",
+      "level": "L5",
+      "statement": "Keep the standard behaviour of native controls and the browser.",
+      "sources": ["HTML Standard", "WAI-ARIA APG: no ARIA is better than bad ARIA"]
+    },
+    {
+      "id": "keyboard",
+      "level": "L5",
+      "statement": "Everything works with the keyboard, without stealing keys from fields.",
+      "sources": ["WCAG 2.2 SC 2.1.1, 2.1.2, 2.1.4, 2.4.3", "WAI-ARIA APG keyboard patterns"]
+    },
+    {
+      "id": "focus",
+      "level": "L5",
+      "statement": "The focused element is always visible.",
+      "sources": ["WCAG 2.2 SC 2.4.7, 2.4.11"]
+    },
+    {
+      "id": "states",
+      "level": "L5",
+      "statement": "Hover, focus, selected, disabled, loading, empty and error states exist and differ.",
+      "sources": ["Material Design states", "Apple HIG feedback"]
+    },
+    {
+      "id": "feedback",
+      "level": "L5",
+      "statement": "Every action answers: pending, done or failed, and failures are never swallowed.",
+      "sources": ["WCAG 2.2 SC 4.1.3", "Nielsen heuristic 1"]
+    },
+    {
+      "id": "error-recovery",
+      "level": "L5",
+      "statement": "Errors say what happened and how to fix it; destructive actions can be confirmed or undone.",
+      "sources": ["WCAG 2.2 SC 3.3.1, 3.3.3, 3.3.4", "Nielsen heuristic 9"]
+    },
+    {
+      "id": "cognitive-load",
+      "level": "L6",
+      "statement": "Limit choices and competing actions in one view.",
+      "sources": ["Hick-Hyman law", "Material Design: one primary action"]
+    },
+    {
+      "id": "wording",
+      "level": "L6",
+      "statement": "Labels and messages are specific and consistent.",
+      "sources": ["WCAG 2.2 SC 2.4.4, 2.4.6", "Apple HIG writing", "Material Design writing"]
+    },
+    {
+      "id": "user-language",
+      "level": "L7",
+      "statement": "People see their words and values, not the program's internals.",
+      "sources": ["Nielsen heuristic 2"]
+    },
+    {
+      "id": "motion",
+      "level": "L5",
+      "statement": "Motion respects the reduced-motion preference.",
+      "sources": ["WCAG 2.2 SC 2.3.3"]
+    }
+  ],
+  "conflicts": [
+    {
+      "between": ["density", "target-size"],
+      "profile": "target_size",
+      "choices": {
+        "wcag-aa": "24px floor, smaller targets pass when spaced (SC 2.5.8 spacing exception)",
+        "wcag-aaa": "44px",
+        "apple": "44pt",
+        "material": "48dp"
+      }
+    },
+    {
+      "between": ["density", "contrast"],
+      "profile": "captions",
+      "choices": {
+        "exempt": "small uppercase section captions without controls report as info",
+        "strict": "every text needs AA"
+      }
+    },
+    {
+      "between": ["progressive-disclosure", "states"],
+      "profile": "hover_reveal",
+      "choices": {
+        "focus-visible": "controls may appear on hover only if keyboard focus also reveals them",
+        "discouraged": "hover-only controls are reported"
+      }
+    },
+    {
+      "between": ["error-recovery", "cognitive-load"],
+      "profile": "confirm_destructive",
+      "choices": {
+        "either": "a confirmation or an undo satisfies",
+        "confirm": "a confirmation is required",
+        "undo": "an undo is expected; confirmations are not required"
+      }
+    },
+    {
+      "between": ["cognitive-load", "accessible-name"],
+      "profile": "icon_only",
+      "choices": {
+        "with-name": "icon-only actions are fine when named",
+        "discouraged": "long icon-only rows are reported"
+      }
+    },
+    {
+      "between": ["component-reuse", "native-behaviour"],
+      "profile": "replacements",
+      "choices": {
+        "listed": "raw elements with a design-system replacement are reported",
+        "none": "native elements are preferred"
+      }
+    },
+    {
+      "between": ["density", "hierarchy"],
+      "profile": "density",
+      "choices": {
+        "compact": "list metrics report only regressions and rich entries escalate",
+        "comfortable": "absolute list metrics report"
+      }
+    }
+  ]
+}

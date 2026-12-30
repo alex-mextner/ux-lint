@@ -1,0 +1,62 @@
+/**
+ * Token fixture of the Design Tokens eval cases: the bulka-the-dog shadcn set used by
+ * tests/inspector-browser/token-swatches-entry.tsx (`:root` + `.dark`) extended with the typography,
+ * spacing, shadow and "other" groups the Inspector panel also shows, so that a list has the 40 entries
+ * a real project produces. Values are verbatim shapes, not secrets.
+ */
+import type { DesignToken } from "../types";
+
+export const TOKENS: DesignToken[] = [
+  { name: "--background", value: "30 25% 97%", valueDark: "20 25% 12%", category: "colors" },
+  { name: "--foreground", value: "20 20% 20%", valueDark: "30 25% 95%", category: "colors" },
+  { name: "--card", value: "0 0% 100%", valueDark: "20 30% 16%", category: "colors" },
+  { name: "--card-foreground", value: "20 20% 20%", valueDark: "30 25% 95%", category: "colors" },
+  { name: "--popover", value: "0 0% 100%", valueDark: "20 30% 16%", category: "colors" },
+  { name: "--primary", value: "25 60% 45%", valueDark: "35 70% 65%", category: "colors" },
+  {
+    name: "--primary-foreground",
+    value: "30 25% 97%",
+    valueDark: "20 25% 12%",
+    category: "colors",
+  },
+  { name: "--secondary", value: "35 45% 85%", valueDark: "35 45% 35%", category: "colors" },
+  {
+    name: "--secondary-foreground",
+    value: "20 20% 20%",
+    valueDark: "30 25% 95%",
+    category: "colors",
+  },
+  { name: "--muted", value: "30 20% 92%", valueDark: "20 20% 20%", category: "colors" },
+  { name: "--muted-foreground", value: "20 15% 50%", valueDark: "30 15% 70%", category: "colors" },
+  { name: "--accent", value: "15 85% 60%", category: "colors" },
+  { name: "--accent-foreground", value: "30 25% 97%", category: "colors" },
+  { name: "--destructive", value: "0 84.2% 60.2%", category: "colors" },
+  { name: "--destructive-foreground", value: "0 0% 98%", category: "colors" },
+  { name: "--border", value: "30 20% 88%", valueDark: "20 20% 24%", category: "colors" },
+  { name: "--input", value: "30 20% 88%", valueDark: "20 20% 24%", category: "colors" },
+  { name: "--ring", value: "25 60% 45%", category: "colors" },
+  { name: "--chart-1", value: "12 76% 61%", valueDark: "220 70% 50%", category: "colors" },
+  { name: "--font-sans", value: "Inter, system-ui, sans-serif", category: "typography" },
+  { name: "--font-mono", value: "JetBrains Mono, monospace", category: "typography" },
+  { name: "--text-xs", value: "0.75rem", category: "typography" },
+  { name: "--text-sm", value: "0.875rem", category: "typography" },
+  { name: "--text-base", value: "1rem", category: "typography" },
+  { name: "--text-lg", value: "1.125rem", category: "typography" },
+  { name: "--leading-tight", value: "1.25", category: "typography" },
+  { name: "--space-1", value: "0.25rem", category: "spacing" },
+  { name: "--space-2", value: "0.5rem", category: "spacing" },
+  { name: "--space-3", value: "0.75rem", category: "spacing" },
+  { name: "--space-4", value: "1rem", category: "spacing" },
+  { name: "--space-6", value: "1.5rem", category: "spacing" },
+  { name: "--space-8", value: "2rem", category: "spacing" },
+  { name: "--radius", value: "1rem", category: "spacing" },
+  { name: "--radius-sm", value: "0.5rem", category: "spacing" },
+  { name: "--shadow-sm", value: "0 1px 2px rgba(0,0,0,0.06)", category: "shadows" },
+  { name: "--shadow-md", value: "0 4px 8px rgba(0,0,0,0.08)", category: "shadows" },
+  { name: "--shadow-lg", value: "0 12px 24px rgba(0,0,0,0.12)", category: "shadows" },
+  { name: "--shadow-ring", value: "0 0 0 3px rgba(80,120,200,0.35)", category: "shadows" },
+  { name: "--z-popover", value: "50", category: "other" },
+  { name: "--duration-fast", value: "120ms", category: "other" },
+  { name: "--ease-out", value: "cubic-bezier(0.16, 1, 0.3, 1)", category: "other" },
+  { name: "--container-max", value: "72rem", category: "other" },
+];

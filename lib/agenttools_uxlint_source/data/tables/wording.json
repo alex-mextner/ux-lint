@@ -1,0 +1,56 @@
+{
+  "$comment": "Phrase tables for written UI copy (literal words only). Each phrase in a context is one check.",
+  "generic_link": [
+    "click here",
+    "here",
+    "read more",
+    "more",
+    "learn more",
+    "link",
+    "this link",
+    "see more",
+    "details",
+    "подробнее",
+    "тут",
+    "здесь"
+  ],
+  "vague_action": ["ok", "okay", "submit", "yes", "no", "go", "click", "press"],
+  "generic_error": [
+    "something went wrong",
+    "an error occurred",
+    "an error has occurred",
+    "error",
+    "failed",
+    "unknown error",
+    "invalid input",
+    "invalid value",
+    "request failed",
+    "oops",
+    "something bad happened",
+    "что-то пошло не так",
+    "ошибка"
+  ],
+  "filler": [
+    "lorem ipsum",
+    "dolor sit amet",
+    "todo",
+    "tbd",
+    "fixme",
+    "asdf",
+    "placeholder text",
+    "test test",
+    "xxx"
+  ],
+  "internal_values": ["null", "undefined", "NaN", "[object Object]"],
+  "platform_keys": {
+    "⌘": "macOS only",
+    "⌥": "macOS only",
+    "⇧": "",
+    "Cmd+": "macOS only",
+    "Ctrl+": "Windows/Linux only",
+    "Command+": "macOS only",
+    "Option+": "macOS only",
+    "Win+": "Windows only"
+  },
+  "ellipsis": ["..."]
+}

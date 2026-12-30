@@ -1,0 +1,256 @@
+{
+  "$comment": "Element/attribute requirements. One row = one check. Predicates: tags, has, missing (none of them), unless (any present -> skip), equals, regex, token_missing, ancestor, no_ancestor, missing_child, missing_descendant, empty_name. Evaluated by checks_table.",
+  "rows": [
+    {
+      "id": "img-alt",
+      "rule": "a11y.img-alt",
+      "principle": "accessible-name",
+      "tags": ["img"],
+      "missing": ["alt"],
+      "unless": ["...", "aria-hidden", "role=presentation", "role=none", "aria-label"],
+      "message": "<{tag}> has no alt attribute.",
+      "fix": "Add alt text, or alt=\"\" if the image is decorative.",
+      "source": "WCAG 2.2 SC 1.1.1"
+    },
+    {
+      "id": "iframe-title",
+      "rule": "a11y.iframe-title",
+      "principle": "accessible-name",
+      "tags": ["iframe"],
+      "missing": ["title", "aria-label", "aria-labelledby"],
+      "unless": ["...", "aria-hidden"],
+      "message": "<iframe> has no title, so screen readers announce it as an unnamed frame.",
+      "fix": "Add title=\"what the frame shows\".",
+      "source": "WCAG 2.2 SC 4.1.2"
+    },
+    {
+      "id": "html-lang",
+      "rule": "a11y.html-lang",
+      "principle": "structure",
+      "tags": ["html"],
+      "missing": ["lang"],
+      "unless": ["..."],
+      "message": "<html> has no lang attribute.",
+      "fix": "Set lang to the page language.",
+      "source": "WCAG 2.2 SC 3.1.1"
+    },
+    {
+      "id": "positive-tabindex",
+      "rule": "a11y.positive-tabindex",
+      "principle": "keyboard",
+      "regex": { "tabindex": "^\\{?[1-9]" },
+      "message": "Positive tabindex reorders keyboard focus away from the visual order.",
+      "fix": "Use tabindex=\"0\" and order elements in the DOM.",
+      "source": "WCAG 2.2 SC 2.4.3"
+    },
+    {
+      "id": "autofocus",
+      "rule": "interaction.autofocus",
+      "principle": "focus",
+      "severity": "info",
+      "has": "autofocus",
+      "ancestor_absent": ["dialog"],
+      "message": "autofocus moves focus on load and can skip content for keyboard and screen-reader users.",
+      "fix": "Focus programmatically only after a user action (dialogs may autofocus).",
+      "source": "WCAG 2.2 SC 2.4.3"
+    },
+    {
+      "id": "accesskey",
+      "rule": "interaction.accesskey",
+      "principle": "keyboard",
+      "severity": "info",
+      "has": "accesskey",
+      "message": "accesskey shortcuts collide with browser and screen-reader keys.",
+      "fix": "Offer a documented, configurable shortcut instead.",
+      "source": "WCAG 2.2 SC 2.1.4"
+    },
+    {
+      "id": "zoom-disabled",
+      "rule": "a11y.zoom-disabled",
+      "principle": "native-behaviour",
+      "tags": ["meta"],
+      "regex": { "content": "user-scalable\\s*=\\s*(no|0)|maximum-scale\\s*=\\s*1(\\.0)?(\\D|$)" },
+      "message": "The viewport meta disables pinch zoom.",
+      "fix": "Remove user-scalable=no and maximum-scale.",
+      "autofix": [", user-scalable=no", ""],
+      "source": "WCAG 2.2 SC 1.4.4"
+    },
+    {
+      "id": "meta-refresh",
+      "rule": "interaction.meta-refresh",
+      "principle": "native-behaviour",
+      "tags": ["meta"],
+      "equals": { "http-equiv": "refresh" },
+      "message": "Meta refresh reloads or redirects without the user asking.",
+      "fix": "Redirect on the server or let the user act.",
+      "source": "WCAG 2.2 SC 2.2.1"
+    },
+    {
+      "id": "target-blank-rel",
+      "rule": "interaction.new-window-rel",
+      "principle": "native-behaviour",
+      "severity": "info",
+      "tags": ["a"],
+      "equals": { "target": "_blank" },
+      "token_missing": { "rel": ["noopener", "noreferrer"] },
+      "unless": ["..."],
+      "message": "target=\"_blank\" without rel=\"noopener noreferrer\" lets the new page control this one.",
+      "fix": "Add rel=\"noopener noreferrer\".",
+      "autofix": ["target=\"_blank\"", "target=\"_blank\" rel=\"noopener noreferrer\""],
+      "autofix_when_missing": "rel",
+      "source": "HTML Standard rel=noopener"
+    },
+    {
+      "id": "href-hash",
+      "rule": "interaction.link-as-button",
+      "principle": "native-behaviour",
+      "tags": ["a"],
+      "regex": { "href": "^(#|javascript:.*)$" },
+      "message": "A link to \"{href}\" is used as a button: middle-click, copy link and history break.",
+      "fix": "Use <button> for actions, a real URL for navigation.",
+      "source": "HTML Standard; WAI-ARIA APG button vs link"
+    },
+    {
+      "id": "link-no-href",
+      "rule": "interaction.link-as-button",
+      "principle": "native-behaviour",
+      "tags": ["a"],
+      "has": "on:click",
+      "missing": ["href", "role", "..."],
+      "message": "<a> without href is not focusable and not announced as a link.",
+      "fix": "Use <button type=\"button\">.",
+      "source": "HTML Standard"
+    },
+    {
+      "id": "implicit-submit",
+      "rule": "interaction.implicit-submit",
+      "principle": "native-behaviour",
+      "tags": ["button"],
+      "missing": ["type", "..."],
+      "has": "on:click",
+      "ancestor": "form",
+      "message": "A <button> inside a form submits it by default; this one looks like a plain action.",
+      "fix": "Set type=\"button\" (or type=\"submit\" if submitting is intended).",
+      "source": "HTML Standard: button default type is submit"
+    },
+    {
+      "id": "paste-blocked",
+      "rule": "interaction.paste-blocked",
+      "principle": "native-behaviour",
+      "has": "on:paste",
+      "regex": { "on:paste": "preventDefault" },
+      "message": "Paste is blocked, which breaks password managers and copying codes.",
+      "fix": "Allow paste.",
+      "source": "WCAG 2.2 SC 3.3.8"
+    },
+    {
+      "id": "context-menu-blocked",
+      "rule": "interaction.context-menu-blocked",
+      "principle": "native-behaviour",
+      "severity": "info",
+      "has": "on:contextmenu",
+      "regex": { "on:contextmenu": "preventDefault\\(\\)\\s*\\}?\\}?$" },
+      "message": "The browser context menu is suppressed and nothing replaces it.",
+      "fix": "Keep the native menu or open a custom menu that the keyboard can reach (Shift+F10).",
+      "source": "WAI-ARIA APG menu"
+    },
+    {
+      "id": "password-autocomplete-off",
+      "rule": "forms.autocomplete-off",
+      "principle": "native-behaviour",
+      "tags": ["input"],
+      "equals": { "type": "password", "autocomplete": "off" },
+      "message": "autocomplete=\"off\" on a password field fights password managers.",
+      "fix": "Use current-password or new-password.",
+      "source": "WCAG 2.2 SC 3.3.8"
+    },
+    {
+      "id": "svg-img-name",
+      "rule": "a11y.svg-name",
+      "principle": "accessible-name",
+      "tags": ["svg"],
+      "equals": { "role": "img" },
+      "missing": ["aria-label", "aria-labelledby", "title", "..."],
+      "message": "<svg role=\"img\"> has no accessible name.",
+      "fix": "Add aria-label or a <title>.",
+      "source": "WCAG 2.2 SC 1.1.1"
+    },
+    {
+      "id": "table-headers",
+      "rule": "a11y.table-headers",
+      "principle": "grouping",
+      "severity": "info",
+      "tags": ["table"],
+      "missing_descendant": "th",
+      "unless": ["role=presentation", "role=none", "..."],
+      "message": "A data table without header cells cannot be read by column.",
+      "fix": "Mark header cells with <th>.",
+      "source": "WCAG 2.2 SC 1.3.1"
+    },
+    {
+      "id": "fieldset-legend",
+      "rule": "forms.group-unlabelled",
+      "principle": "grouping",
+      "tags": ["fieldset"],
+      "missing_child": "legend",
+      "unless": ["aria-label", "aria-labelledby", "..."],
+      "message": "<fieldset> has no legend, so the group has no name.",
+      "fix": "Add a <legend>.",
+      "source": "WCAG 2.2 SC 1.3.1"
+    },
+    {
+      "id": "video-captions",
+      "rule": "a11y.media-captions",
+      "principle": "accessible-name",
+      "severity": "info",
+      "tags": ["video"],
+      "missing_child": "track",
+      "unless": ["muted", "..."],
+      "message": "<video> with sound has no captions track.",
+      "fix": "Add <track kind=\"captions\">.",
+      "source": "WCAG 2.2 SC 1.2.2"
+    },
+    {
+      "id": "autoplay-sound",
+      "rule": "interaction.autoplay-sound",
+      "principle": "native-behaviour",
+      "tags": ["video", "audio"],
+      "has": "autoplay",
+      "missing": ["muted", "..."],
+      "message": "Media autoplays with sound.",
+      "fix": "Start muted or wait for the user.",
+      "source": "WCAG 2.2 SC 1.4.2"
+    },
+    {
+      "id": "marquee",
+      "rule": "interaction.moving-text",
+      "principle": "motion",
+      "tags": ["marquee", "blink"],
+      "message": "<{tag}> moves or blinks without a way to stop it.",
+      "fix": "Use static text.",
+      "source": "WCAG 2.2 SC 2.2.2"
+    },
+    {
+      "id": "heading-empty",
+      "rule": "a11y.name-required",
+      "principle": "grouping",
+      "tags": ["h1", "h2", "h3", "h4", "h5", "h6"],
+      "empty_name": true,
+      "message": "<{tag}> is an empty heading.",
+      "fix": "Remove it or give it text.",
+      "source": "WCAG 2.2 SC 2.4.6"
+    },
+    {
+      "id": "autocomplete-off-personal",
+      "rule": "forms.autocomplete-off",
+      "principle": "labelling",
+      "severity": "info",
+      "tags": ["input"],
+      "regex": { "type": "^(email|tel)$" },
+      "equals": { "autocomplete": "off" },
+      "message": "autocomplete=\"off\" on an email or phone field makes people retype it.",
+      "fix": "Use autocomplete=\"email\" / \"tel\".",
+      "source": "WCAG 2.2 SC 1.3.5"
+    }
+  ]
+}

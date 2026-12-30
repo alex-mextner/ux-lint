@@ -1,0 +1,7 @@
+version: 1
+ci:
+  enabled: true
+  target: .github/workflows
+  all: true
+  items:
+    ship: { enabled: false }

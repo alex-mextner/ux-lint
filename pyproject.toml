@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "ux-lint-local"
+version = "0.1.0"
+description = "Local UI source, screenshot and rendered layout checks"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+[project.optional-dependencies]
+visual = ["playwright>=1.51","numpy","pillow","opencv-python-headless"]
+[project.scripts]
+uxlint = "agenttools_uxlint_source.cli:main"
+uxlint-screen = "agenttools_uxlint.local:main"
+[tool.setuptools.packages.find]
+where = ["lib"]
+include = ["agenttools_uxlint","agenttools_uxlint_source","agenttools_uxlint_source.adapters"]
+[tool.setuptools.package-data]
+agenttools_uxlint_source = ["data/*.json","data/tables/*.json","data/design_tokens/*.txt"]
